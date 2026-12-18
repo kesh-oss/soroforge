@@ -366,6 +366,14 @@ it.
 - Error messages are part of the interface. If an error tells a user how to fix
   their problem, assert on that.
 
+For example, a dry-run test uses `stellar.NewMockClient()` and asserts
+`len(client.Sent) == 0`; a Postgres test skips unless `TEST_DATABASE_URL` is set:
+
+```bash
+go test ./internal/deploy -run TestDryRunSubmitsNothing
+go test ./internal/store -run TestPostgres   # skips without TEST_DATABASE_URL
+```
+
 ## Style
 
 - Standard Go. `gofmt` is enforced by `make check`.
@@ -402,3 +410,10 @@ verified it — a testnet dry run counts.
 ## License
 
 Contributions are licensed under [Apache-2.0](LICENSE).
+
+For example, a new Go source file starts with the license header:
+
+```go
+// Copyright 2026 SoroForge contributors
+// SPDX-License-Identifier: Apache-2.0
+```

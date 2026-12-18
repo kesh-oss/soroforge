@@ -73,6 +73,12 @@ Other pinned dependencies: `pgx/v5 v5.11.0`, `golang-migrate/v4 v4.20.1`,
 `cobra v1.10.2`, `chi/v5 v5.3.2`, `testify v1.12.1`, `yaml.v3 v3.0.1`,
 `modernc.org/sqlite v1.60.1` (pure Go, no CGO).
 
+For example, check the pinned SDK version with:
+
+```bash
+go list -m github.com/stellar/go-stellar-sdk
+```
+
 ---
 
 ## How deploying works
